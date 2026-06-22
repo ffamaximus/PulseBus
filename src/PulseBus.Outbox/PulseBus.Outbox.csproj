@@ -9,7 +9,7 @@
     <Company>PulseBus</Company>
     <Description>Transactional Outbox implementation for PulseBus. Guarantees consistency between database state and event publication. Includes EF Core store, background processor, middleware, and serializer.</Description>
     <PackageTags>outbox;messaging;event-driven;distributed-systems;pulsebus;ddd;architecture</PackageTags>
-    <RepositoryUrl>https://github.com/YOUR_REPO/pulsebus-outbox</RepositoryUrl>
+    <RepositoryUrl>https://github.com/ffamaximus/PulseBus/tree/main/src/PulseBus.Outbox</RepositoryUrl>
     <PackageProjectUrl>https://github.com/ffamaximus/PulseBus/tree/main/src/PulseBus.Outbox</PackageProjectUrl>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
 

@@ -3,19 +3,18 @@
         <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
         <!-- NuGet -->
         <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-        <PackageId>PulseBus.Outbox</PackageId>
+        <PackageId>PulseBus.Saga</PackageId>
         <Version>1.0.0</Version>
         <Authors>Andrés</Authors>
         <Company>PulseBus</Company>
         <Description>Transactional Saga implementation for PulseBus. Guarantees consistency between database state and event publication. Includes EF Core store, background processor, middleware, and serializer.</Description>
         <PackageTags>saga;messaging;event-driven;distributed-systems;pulsebus;ddd;architecture</PackageTags>
-        <RepositoryUrl>https://github.com/YOUR_REPO/pulsebus-saga</RepositoryUrl>
+        <RepositoryUrl>https://github.com/ffamaximus/PulseBus/tree/main/src/PulseBus.Saga</RepositoryUrl>
         <PackageProjectUrl>https://github.com/ffamaximus/PulseBus/tree/main/src/PulseBus.Saga</PackageProjectUrl>
         <PackageLicenseExpression>MIT</PackageLicenseExpression>
 
         <!-- Docs -->
         <GenerateDocumentationFile>true</GenerateDocumentationFile>
-        <NoWarn>1591</NoWarn>
 
         <!-- Quality -->
         <Nullable>enable</Nullable>
@@ -24,5 +23,10 @@
     <ItemGroup>
       <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.17" />
       <PackageReference Include="PulseBus" Version="1.1.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include=".\README.md" Pack="true" PackagePath="\" />
+        <None Include="..\..\Icon.PNG" Pack="true" PackagePath="\" />
     </ItemGroup>
 </Project>
