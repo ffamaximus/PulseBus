@@ -1,13 +1,18 @@
 ﻿using System.Text.Json;
-using PulseBus.Abstractions;
 
 namespace PulseBus.Extensions.Serialization;
 
-public class JsonMessageSerializer : IMessageSerializer
+/// <summary>Kept for compatibility: same as the core <see cref="PulseBus.Serialization.JsonMessageSerializer"/>.</summary>
+public class JsonMessageSerializer : PulseBus.Serialization.JsonMessageSerializer
 {
-    public byte[] Serialize<T>(T message)
-        => JsonSerializer.SerializeToUtf8Bytes(message);
+    /// <summary>Creates the serializer with the default options.</summary>
+    public JsonMessageSerializer()
+    {
+    }
 
-    public T Deserialize<T>(byte[] data)
-        => JsonSerializer.Deserialize<T>(data);
+    /// <summary>Creates the serializer.</summary>
+    /// <param name="options">System.Text.Json options.</param>
+    public JsonMessageSerializer(JsonSerializerOptions options) : base(options)
+    {
+    }
 }

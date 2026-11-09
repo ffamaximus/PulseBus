@@ -1,29 +1,20 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
+  <!-- Version, target frameworks and shared NuGet metadata: src/Directory.Build.props.
+       Dependency versions: Directory.Packages.props. -->
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageId>PulseBus.RabbitMQ</PackageId>
-    <Version>1.1.1</Version>
-    <Authors>Andrés</Authors>
-    <Company>PulseBus</Company>
     <Description>RabbitMQ provider for PulseBus, the minimalistic and extensible messaging abstraction for .NET.</Description>
     <PackageTags>pulsebus;rabbitmq;messaging;queue;event-driven;microservices</PackageTags>
     <RepositoryUrl>https://github.com/ffamaximus/PulseBus/tree/main/src/PulseBus.RabbitMQ</RepositoryUrl>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-    <PackageReadmeFile>README.md</PackageReadmeFile>
-    <PackageIcon>Icon.png</PackageIcon>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="PulseBus" Version="[1.1.1,)" />
-    <PackageReference Include="PulseBus.Extensions" Version="1.0.2" />
-    <PackageReference Include="RabbitMQ.Client" Version="[7.2.1,)" />
+    <PackageReference Include="RabbitMQ.Client" />
   </ItemGroup>
 
   <ItemGroup>
-    <None Include=".\README.md" Pack="true" PackagePath="" />
-    <None Include="..\..\Icon.png" Pack="true" PackagePath="\" />
+    <None Include=".\README.md" Pack="true" PackagePath="\" />
   </ItemGroup>
 
   <ItemGroup>

@@ -3,12 +3,20 @@ using PulseBus.Saga.Abstractions;
 
 namespace PulseBus.Saga.Core;
 
+/// <summary>
+/// Default <see cref="ISagaCoordinator"/>: for every saga definition with a step for the event type it
+/// loads (or creates) the saga state, sends the step command through the bus and saves the state.
+/// </summary>
+/// <param name="definitions">Registered saga definitions.</param>
+/// <param name="repository">Saga state persistence.</param>
+/// <param name="bus">Bus used to send the step commands.</param>
 public class SagaCoordinator(
     IEnumerable<ISagaDefinition> definitions,
     ISagaRepository repository,
     IMessageBus bus)
     : ISagaCoordinator
 {
+    /// <inheritdoc />
     public async Task HandleEventAsync(object evt, SagaEventMetadata metadata, CancellationToken ct)
     {
         foreach (var def in definitions)
@@ -70,4 +78,3 @@ public class SagaCoordinator(
     }
 
 }
-

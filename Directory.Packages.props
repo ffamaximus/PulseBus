@@ -1,0 +1,36 @@
+﻿<Project>
+  <!--
+    Central Package Management: every third-party dependency version is defined ONLY here.
+    Projects use <PackageReference Include="..." /> without Version, so all PulseBus packages
+    always ship with the same dependency versions (no NU1605 downgrades, no mixed Microsoft.Extensions.*).
+  -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Also pins transitive dependencies to the versions below (e.g. Microsoft.Extensions.* pulled by EF Core). -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+    <MicrosoftExtensionsVersion>10.0.8</MicrosoftExtensionsVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Microsoft.Extensions.* : always the same version -->
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Binder" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.DependencyInjection" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Hosting.Abstractions" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging" Version="$(MicrosoftExtensionsVersion)" />
+    <PackageVersion Include="Microsoft.Extensions.Logging.Abstractions" Version="$(MicrosoftExtensionsVersion)" />
+
+    <!-- Providers (7.2.2: same client as MassTransit 8.5.12, used by the benchmarks) -->
+    <PackageVersion Include="RabbitMQ.Client" Version="7.2.2" />
+
+    <!-- Persistence (Outbox / Saga). EF Core 9.x is the latest line that still supports net8.0. -->
+    <PackageVersion Include="Microsoft.EntityFrameworkCore" Version="9.0.17" />
+
+    <!-- Benchmarks only (never a dependency of a PulseBus package). 8.5.x = last Apache-2.0 line. -->
+    <PackageVersion Include="MassTransit.RabbitMQ" Version="8.5.12" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Version of every build/package computed from the git tag (vX.Y.Z). Build-time only: not a package dependency. -->
+    <GlobalPackageReference Include="MinVer" Version="6.0.0" />
+  </ItemGroup>
+</Project>

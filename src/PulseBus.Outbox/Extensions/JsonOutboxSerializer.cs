@@ -4,6 +4,7 @@ using PulseBus.Outbox.Abstractions;
 
 namespace PulseBus.Outbox.Extensions;
 
+/// <summary>JSON (System.Text.Json, camelCase) implementation of <see cref="IOutboxSerializer"/>.</summary>
 public class JsonOutboxSerializer : IOutboxSerializer
 {
     private static readonly JsonSerializerOptions Options = new()
@@ -17,11 +18,13 @@ public class JsonOutboxSerializer : IOutboxSerializer
         }
     };
 
+    /// <inheritdoc />
     public string Serialize(object evt)
     {
         return JsonSerializer.Serialize(evt, Options);
     }
 
+    /// <inheritdoc />
     public object Deserialize(string payload, string type)
     {
         var targetType = Type.GetType(type, throwOnError: true)!;

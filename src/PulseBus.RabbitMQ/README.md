@@ -27,23 +27,23 @@ dotnet add package PulseBus.RabbitMQ
 
 ### Configure PulseBus with RabbitMQ
 
-Integrate RabbitMQ into your PulseBus configuration:
+From `appsettings.json` (section `PulseBus:RabbitMq`):
 
-```csharp
-services.AddPulseBus(builder =>
-{
-    builder.UseRabbitMq(options =>
-    {
-        options.Host = "localhost";
-        options.Username = "guest";
-        options.Password = "guest";
-    });
-});
+```json
+{ "PulseBus": { "RabbitMq": { "Host": "localhost", "Username": "guest", "Password": "guest" } } }
 ```
 
-### Publish a Message
+```csharp
+services.AddPulseBus(configuration, bus => bus
+    .UseRabbitMq()      // reads "PulseBus:RabbitMq"; or .UseRabbitMq(o => { o.Host = "localhost"; ... })
+    .AddListeners());   // discovers [Queue] listeners and starts them with the host
+```
 
-Send messages using the configured bus:
+Options: `Host`, `Port`, `Username`, `Password`, `UseTls`, `PublisherConfirms` (default `true`),
+`MaxPublishChannels` (default `8`), `Exchange` (optional publish/subscribe) and `ExchangeType` (default `topic`).
+Listener settings (`PulseBus:Listeners`) are shared by every provider; see the main PulseBus README.
+
+### Publish a Message
 
 ```csharp
 await bus.PublishAsync("user.created", new UserCreated { Id = 1 });
@@ -51,13 +51,29 @@ await bus.PublishAsync("user.created", new UserCreated { Id = 1 });
 
 ### Consume a Message
 
-Subscribe to messages and process them:
+With a listener class (recommended):
 
 ```csharp
-bus.Subscribe<UserCreated>("user.created", async (msg, ctx) =>
+[Queue("user.created")]
+[Prefetch(16)]
+[Retry(3, 5)]
+[DeadLetter("user.created.dlq")]
+public class UserCreatedListener : IMessageHandler<UserCreated>
+{
+    public Task HandleAsync(UserCreated msg, IMessageContext ctx)
+    {
+        Console.WriteLine($"User created: {msg.Id}");
+        return Task.CompletedTask;   // acked automatically on success
+    }
+}
+```
+
+Or inline:
+
+```csharp
+await bus.SubscribeAsync<UserCreated>("user.created", async (msg, ctx) =>
 {
     Console.WriteLine($"User created: {msg.Id}");
-    await ctx.AcknowledgeAsync();
 });
 ```
 

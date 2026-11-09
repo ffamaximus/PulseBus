@@ -1,21 +1,15 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Version, target frameworks and shared NuGet metadata: src/Directory.Build.props.
+       Dependency versions: Directory.Packages.props. -->
   <PropertyGroup>
-    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
-    <!-- NuGet -->
-    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
     <PackageId>PulseBus.Outbox</PackageId>
-    <Version>1.0.0</Version>
-    <Authors>Andrés</Authors>
-    <Company>PulseBus</Company>
+    <!-- Not published yet: not transactional yet (point 9, pending tests with Countcity). Set to true (or remove) when it is ready. -->
+    <IsPackable>false</IsPackable>
     <Description>Transactional Outbox implementation for PulseBus. Guarantees consistency between database state and event publication. Includes EF Core store, background processor, middleware, and serializer.</Description>
     <PackageTags>outbox;messaging;event-driven;distributed-systems;pulsebus;ddd;architecture</PackageTags>
     <RepositoryUrl>https://github.com/ffamaximus/PulseBus/tree/main/src/PulseBus.Outbox</RepositoryUrl>
     <PackageProjectUrl>https://github.com/ffamaximus/PulseBus/tree/main/src/PulseBus.Outbox</PackageProjectUrl>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
-
-    <!-- Docs -->
-    <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <NoWarn>1591</NoWarn>
 
     <!-- Quality -->
     <Nullable>enable</Nullable>
@@ -23,14 +17,16 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="9.0.16" />
-    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="9.0.16" />
-    <PackageReference Include="PulseBus" Version="1.1.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\PulseBus\PulseBus.csproj" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include=".\README.md" Pack="true" PackagePath="\" />
-    <None Include="..\..\Icon.PNG" Pack="true" PackagePath="\" />
   </ItemGroup>
 
 </Project>

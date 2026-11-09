@@ -1,0 +1,25 @@
+﻿<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path=".github/workflows/ci.yml" />
+    <File Path=".github/workflows/release.yml" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+    <File Path="docs/RELEASING.md" />
+    <File Path="Icon.PNG" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/benchmarks/">
+    <File Path="benchmarks/docker-compose.yml" />
+    <File Path="benchmarks/README.md" />
+    <Project Path="benchmarks/PulseBus.Benchmarks/PulseBus.Benchmarks.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/PulseBus/PulseBus.csproj" />
+    <Project Path="src/PulseBus.Extensions/PulseBus.Extensions.csproj" />
+    <Project Path="src/PulseBus.RabbitMQ/PulseBus.RabbitMQ.csproj" />
+    <Project Path="src/PulseBus.Outbox/PulseBus.Outbox.csproj" />
+    <Project Path="src/PulseBus.Saga/PulseBus.Saga.csproj" />
+  </Folder>
+</Solution>

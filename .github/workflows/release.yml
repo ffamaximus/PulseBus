@@ -1,0 +1,112 @@
+name: Release
+
+# Publishing = pushing a tag. Every PulseBus.* package is published with the tag's version
+# (computed by MinVer from the tag itself, the same way as local and CI builds):
+#   git tag v1.2.0          && git push origin v1.2.0          -> stable 1.2.0
+#   git tag v1.3.0-preview.1 && git push origin v1.3.0-preview.1 -> prerelease
+# See docs/RELEASING.md.
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+
+permissions:
+  contents: write   # create the GitHub Release
+  id-token: write   # NuGet trusted publishing (OIDC, no long-lived API key)
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  release:
+    name: Publish to NuGet
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Read version from tag
+        id: version
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z]+(\.[0-9A-Za-z]+)*)?$ ]]; then
+            echo "::error::Tag '$GITHUB_REF_NAME' is not a valid version. Use vX.Y.Z or vX.Y.Z-preview.N"
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          if [[ "$VERSION" == *-* ]]; then echo "prerelease=true" >> "$GITHUB_OUTPUT"; else echo "prerelease=false" >> "$GITHUB_OUTPUT"; fi
+          echo "Publishing PulseBus $VERSION"
+
+      - name: Tag must point to a commit on main
+        run: |
+          git fetch origin main
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::Tag $GITHUB_REF_NAME is not on main. Merge first, then tag the merged commit."
+            exit 1
+          fi
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+
+      - name: Restore
+        run: dotnet restore PulseBus.slnx
+
+      - name: Build
+        run: dotnet build PulseBus.slnx -c Release --no-restore
+
+      - name: Test
+        if: hashFiles('tests/**/*.csproj') != ''
+        run: dotnet test PulseBus.slnx -c Release --no-build
+
+      - name: Pack
+        run: dotnet pack PulseBus.slnx -c Release --no-build -o artifacts
+
+      # Every package must carry exactly the tag's version (guards against a second tag on the same commit, etc.).
+      - name: Check package versions match the tag
+        run: |
+          ls -la artifacts
+          VERSION="${{ steps.version.outputs.version }}"
+          shopt -s nullglob
+          for pkg in artifacts/*.nupkg; do
+            name="$(basename "$pkg" .nupkg)"
+            if [[ "$name" != *".$VERSION" ]]; then
+              echo "::error::$name does not have version $VERSION"
+              exit 1
+            fi
+          done
+          [[ -n "$(ls artifacts/*.nupkg 2>/dev/null)" ]] || { echo "::error::No packages produced"; exit 1; }
+
+      # Short-lived API key via trusted publishing (policy configured on nuget.org, see docs/RELEASING.md).
+      - name: NuGet login
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      # .snupkg symbol packages are pushed automatically next to each .nupkg.
+      - name: Push to NuGet
+        run: >
+          dotnet nuget push "artifacts/*.nupkg"
+          --api-key ${{ steps.login.outputs.NUGET_API_KEY }}
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate
+
+      - name: GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: PulseBus ${{ steps.version.outputs.version }}
+          prerelease: ${{ steps.version.outputs.prerelease }}
+          generate_release_notes: true
+          files: artifacts/*

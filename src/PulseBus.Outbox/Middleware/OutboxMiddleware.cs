@@ -5,8 +5,12 @@ using PulseBus.Pipeline;
 
 namespace PulseBus.Outbox.Middleware;
 
+/// <summary>Stores the event of a <see cref="MessageContext"/> in the outbox before continuing the pipeline.</summary>
+/// <param name="store">Outbox store.</param>
+/// <param name="serializer">Outbox serializer.</param>
 public class OutboxMiddleware(IOutboxStore store, IOutboxSerializer serializer) : IMessageMiddleware
 {
+    /// <inheritdoc />
     public async Task InvokeAsync(MiddlewareContext ctx, MiddlewareDelegate next)
     {
         if (ctx is not MessageContext context)

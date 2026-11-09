@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    name: Build, test and pack
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # MinVer needs the tags to compute the version
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+
+      - name: Restore
+        run: dotnet restore PulseBus.slnx
+
+      # Version comes from the last git tag (MinVer), e.g. 1.2.1-alpha.0.3 after v1.2.0: never published from here.
+      - name: Build
+        run: dotnet build PulseBus.slnx -c Release --no-restore
+
+      - name: Test
+        if: hashFiles('tests/**/*.csproj') != ''
+        run: dotnet test PulseBus.slnx -c Release --no-build
+
+      - name: Pack
+        run: dotnet pack PulseBus.slnx -c Release --no-build -o artifacts
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v4
+        with:
+          name: packages-ci-${{ github.run_number }}
+          path: artifacts/
+          retention-days: 7

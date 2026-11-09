@@ -8,20 +8,16 @@
 This library provides a comprehensive set of extensions, including:
 
 ### Serialization
-*   **System.Text.Json** (Default)
-*   **Newtonsoft.Json** (Optional)
-*   **Protobuf** (Optional)
+*   **System.Text.Json** (default, also built into the core). Any other format: implement `IMessageSerializer` and call `bus.UseSerializer(...)`.
 
 ### Middlewares
-*   **Logging**: For comprehensive event logging.
-*   **Retry**: Implements robust retry mechanisms.
-*   **Metrics** (Optional): For performance monitoring.
-*   **Circuit Breaker** (Optional): Enhances fault tolerance.
+*   **Logging**: logs every processed message (`UseLogging()`).
+*   **Retry**: retries failed messages with the configured policy (`UseExponentialRetry()`).
+*   **Idempotency**: skips duplicated MessageIds (`UseInMemoryIdempotency()`).
 
 ### Retry Policies
 *   **Exponential Retry**: Retries with exponentially increasing delays.
 *   **Linear Retry**: Retries with fixed delays.
-*   **No Retry**: Disables retry attempts.
 
 ### Idempotency
 *   **In-memory Idempotency Store**: Ensures message processing occurs only once.

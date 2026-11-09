@@ -1,0 +1,18 @@
+# RabbitMQ for the PulseBus vs MassTransit benchmark.
+#   docker compose -f benchmarks/docker-compose.yml up -d
+#   docker compose -f benchmarks/docker-compose.yml down -v   # reset the broker
+services:
+  rabbitmq:
+    image: rabbitmq:4-management
+    container_name: pulsebus-bench-rabbitmq
+    ports:
+      - "5672:5672"     # AMQP
+      - "15672:15672"   # management UI (bench / bench)
+    environment:
+      RABBITMQ_DEFAULT_USER: bench
+      RABBITMQ_DEFAULT_PASS: bench
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
