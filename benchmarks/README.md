@@ -6,7 +6,7 @@ Compara las dos librerías sobre el mismo RabbitMQ, el mismo mensaje y la misma 
 
 ```bash
 docker compose -f benchmarks/docker-compose.yml up -d
-dotnet run -c Release --project benchmarks/PulseBus.Benchmarks
+dotnet run -c Release -f net11.0 --project benchmarks/PulseBus.Benchmarks   # o -f net10.0
 ```
 
 Opciones (todas opcionales):
@@ -47,7 +47,7 @@ El resultado se imprime en consola y se guarda en `results/benchmark-<fecha>.md`
 | Serialización | System.Text.Json | System.Text.Json (con su sobre/envelope, por defecto) |
 | Consumidor | registrado Scoped, un scope por mensaje | `AddConsumer` (Scoped) |
 | Prefetch | `--prefetch` | `--prefetch` |
-| Runtime | .NET 10, Server GC, Release | igual |
+| Runtime | .NET 10 o .NET 11 (`-f`), Server GC, Release | igual |
 
 Cada una se usa con su configuración por defecto salvo lo indicado. MassTransit agrega un sobre JSON con metadatos y PulseBus no; esa diferencia es parte de lo que se compara.
 
@@ -62,3 +62,6 @@ muestra la ventaja de MassTransit cuando el handler hace trabajo real; es una me
 - Los handlers no hacen trabajo: se mide el costo de la librería, no el de la aplicación.
 - Una sola máquina corre el broker, el publicador y el consumidor; los números absolutos dependen del equipo.
   Lo que importa es la comparación en la misma corrida.
+
+## Resultados guardados
+- [.NET 10 y .NET 11 (2026-12-12)](results/1.2-net10-net11.md)

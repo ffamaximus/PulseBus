@@ -5,7 +5,7 @@ using System.Text;
 using PulseBus.Benchmarks;
 
 // PulseBus vs MassTransit on RabbitMQ. Usage: see benchmarks/README.md
-//   dotnet run -c Release --project benchmarks/PulseBus.Benchmarks -- --messages 50000 --runs 3
+//   dotnet run -c Release -f net11.0 --project benchmarks/PulseBus.Benchmarks -- --messages 50000 --runs 3
 
 var settings = Args.Parse(args);
 Console.WriteLine($"PulseBus vs MassTransit — RabbitMQ {settings.Host}:{settings.Port}");

@@ -5,7 +5,7 @@
 
 [![NuGet Version](https://img.shields.io/nuget/v/PulseBus.svg)](https://www.nuget.org/packages/PulseBus/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-![.NET Core](https://img.shields.io/badge/.NET-%3E%3D%206.0-blue.svg)
+![.NET](https://img.shields.io/badge/.NET-8%20%7C%209%20%7C%2010%20%7C%2011-blue.svg)
 
 **Fast. Minimal. Universal.**
 

@@ -7,16 +7,16 @@ locales como en CI y en el release. Nadie escribe números de versión a mano.
 | Commit | Versión de todos los paquetes |
 | :--- | :--- |
 | Con tag `v1.2.0` | `1.2.0` |
-| 3 commits después de `v1.2.0` | `1.2.1-alpha.0.3` (nunca se confunde con una publicada) |
+| 3 commits después de `v1.2.0` | `1.3.0-alpha.0.3` (mínimo `1.3` fijado con `MinVerMinimumMajorMinor`; nunca se confunde con una publicada) |
 | Con tag `v1.3.0-preview.1` | `1.3.0-preview.1` |
-| Sin ningún tag todavía | `1.2.0-alpha.0.N` (mínimo fijado con `MinVerMinimumMajorMinor`) |
+| Sin ningún tag todavía | `1.3.0-alpha.0.N` |
 
 ## Dónde vive cada cosa
 
 | Archivo | Qué controla |
 | :--- | :--- |
 | `PulseBus.slnx` | Solución única con todos los proyectos (`dotnet build PulseBus.slnx`). |
-| `Directory.Build.props` | Configuración de MinVer (prefijo `v`, versión mínima), frameworks (net8/9/10) y metadatos NuGet comunes. |
+| `Directory.Build.props` | Configuración de MinVer (prefijo `v`, versión mínima), frameworks (net8/9/10/11) y metadatos NuGet comunes. |
 | `Directory.Packages.props` | Versiones de **todas** las dependencias externas (Microsoft.Extensions.*, RabbitMQ.Client, EF Core) y MinVer. |
 | `.github/workflows/ci.yml` | Compila, prueba y empaqueta en cada push/PR a `main` (versión prerelease calculada por MinVer, no se publica). |
 | `.github/workflows/release.yml` | Publica en NuGet cuando se sube un tag `vX.Y.Z`. |
@@ -53,7 +53,7 @@ prerelease (NuGet solo los instala si se piden explícitamente) y marca el GitHu
   `git tag -d v1.2.0 && git push origin :refs/tags/v1.2.0`.
 - Un commit lleva un solo tag de versión. El workflow falla si algún paquete no queda con la versión del tag.
 - Para compilar se necesita el historial de git con los tags (`git fetch --tags`). Sin `.git` (por ejemplo,
-  desde un .zip) MinVer avisa y usa `1.2.0-alpha.0`.
+  desde un .zip) MinVer avisa y usa `1.3.0-alpha.0`.
 
 ## Qué paquetes se publican
 Los que tienen `IsPackable` en `true` (por defecto). Por ahora `PulseBus.Outbox` y `PulseBus.Saga` tienen
