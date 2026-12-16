@@ -45,7 +45,8 @@ public class RabbitMqConnection : IAsyncDisposable
                 HostName = _options.Host,
                 Port = _options.Port,
                 UserName = _options.Username,
-                Password = _options.Password
+                Password = _options.Password,
+                VirtualHost = string.IsNullOrWhiteSpace(_options.VirtualHost) ? "/" : _options.VirtualHost
             };
 
             if (_options.UseTls)

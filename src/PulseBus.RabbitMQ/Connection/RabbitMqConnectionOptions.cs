@@ -15,6 +15,11 @@ public class RabbitMqConnectionOptions
     public string Username { get; set; } = "";
     /// <summary>Password.</summary>
     public string Password { get; set; } = "";
+    /// <summary>
+    /// Virtual host to connect to. Default: "/". Use one vhost per application when several apps share a broker,
+    /// so their queues, exchanges and permissions stay isolated.
+    /// </summary>
+    public string VirtualHost { get; set; } = "/";
     /// <summary>Connects with TLS. Default: false.</summary>
     public bool UseTls { get; set; } = false;
 
