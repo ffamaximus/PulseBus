@@ -39,7 +39,7 @@ services.AddPulseBus(configuration, bus => bus
     .AddListeners());   // discovers [Queue] listeners and starts them with the host
 ```
 
-Options: `Host`, `Port`, `Username`, `Password`, `UseTls`, `PublisherConfirms` (default `true`),
+Options: `Host`, `Port`, `Username`, `Password`, `VirtualHost` (default `/`), `UseTls`, `PublisherConfirms` (default `true`),
 `MaxPublishChannels` (default `8`), `Exchange` (optional publish/subscribe) and `ExchangeType` (default `topic`).
 Listener settings (`PulseBus:Listeners`) are shared by every provider; see the main PulseBus README.
 

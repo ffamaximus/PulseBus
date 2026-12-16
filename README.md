@@ -70,7 +70,8 @@ Register PulseBus in your dependency injection container (`Program.cs`). Pick **
       "Host": "localhost",
       "Port": 5672,
       "Username": "guest",
-      "Password": "guest"
+      "Password": "guest",
+      "VirtualHost": "/"
     }
   }
 }
@@ -95,6 +96,7 @@ builder.Services.AddPulseBus(bus => bus
         options.Port = 5672;
         options.Username = "guest";
         options.Password = "guest";
+        options.VirtualHost = "/";
         options.UseTls = false;
     })
     .AddListeners());
@@ -105,6 +107,7 @@ builder.Services.AddPulseBus(bus => bus
 | Option | Default | Description |
 | :--- | :--- | :--- |
 | `Host`, `Port`, `Username`, `Password`, `UseTls` | — / 5672 | Connection settings. |
+| `VirtualHost` | `/` | Virtual host to connect to. When several apps share one broker, give each app its own vhost (and its own user with permissions only on it). |
 | `PublisherConfirms` | `true` | The broker confirms every publish. A message that cannot be routed (its queue does not exist) makes `PublishAsync` throw instead of being lost silently. |
 | `MaxPublishChannels` | `8` | Channels reused concurrently for publishing. |
 | `Exchange` | _(empty)_ | **Optional publish/subscribe.** Empty: point-to-point (message goes to the queue named like the topic). Set (e.g. `"myapp.events"`): messages are published to this exchange and every listener queue gets its own copy. |
